@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For you❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+/* ---------- PAGE 1 ---------- */
+
+#page1, #page2{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+h1{
+    color:#fff;
+    margin-bottom:20px;
+}
+
+/* Gift box */
+
+.gift{
+    width:120px;
+    height:120px;
+    background:#ff4d6d;
+    position:relative;
+    border-radius:10px;
+    animation:bounce 1.5s infinite;
+}
+
+.gift:before{
+    content:'';
+    position:absolute;
+    width:20px;
+    height:120px;
+    background:#fff;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.gift:after{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:20px;
+    background:#fff;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.buttons{
+    margin-top:30px;
+    display:flex;
+    gap:20px;
+}
+
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#2ecc71;
+    color:white;
+}
+
+#noBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+/* ---------- PAGE 2 ---------- */
+
+#page2{
+    display:none;
+    background:linear-gradient(120deg,#ff758c,#ff7eb3);
+    color:white;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:20px;
+    backdrop-filter: blur(6px);
+    max-width:330px;
+}
+
+.card img{
+    width:100%;
+    border-radius:15px;
+    margin-top:12px;
+}
+
+/* Hearts */
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp 5s linear infinite;
+    color:#fff;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-800px);
+        opacity:0;
+    }
+}
+
+/* Gift on page 2 */
+
+.bigGift{
+    margin-top:15px;
+    width:90px;
+    height:90px;
+    background:#ff4d6d;
+    border-radius:10px;
+    position:relative;
+    animation:shake 1s infinite;
+}
+
+.bigGift:before{
+    content:'';
+    position:absolute;
+    width:14px;
+    height:90px;
+    background:white;
+    left:50%;
+    transform:translateX(-50%);
+}
+.bigGift:after{
+    content:'';
+    position:absolute;
+    width:90px;
+    height:14px;
+    background:white;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+@keyframes shake{
+    0%{transform:rotate(0);}
+    25%{transform:rotate(3deg);}
+    50%{transform:rotate(0);}
+    75%{transform:rotate(-3deg);}
+    100%{transform:rotate(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+    <h1>Mrs.Engineer, will you be mine?💝💐</h1>
+
+    <div class="gift"></div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+
+    <div class="card">
+        <h2>You are mine now🌸 ❤️</h2>
+
+        <p id="shayari">
+            vhi xeu vanda dil tiu xeu vhimu<br>
+            gham ghi ne phalu dil tiyei oh<br>
+            ngolsyo nani💕😂
+        </p>
+
+        <!-- Put your real couple photo file here -->
+        <img src="couple.jpg" alt="Our photo">
+
+        <div class="bigGift"></div>
+    </div>
+
+</div>
+
+<!-- Audio (place chale.mp3
+ in same folder) -->
+<audio id="loveSong" src="chale.mp3"></audio>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn  = document.getElementById("noBtn");
+let page1  = document.getElementById("page1");
+let page2  = document.getElementById("page2");
+let song   = document.getElementById("loveSong");
+
+let scale = 1;
+
+let guiltyTexts = [
+    "no vanna paunau timle😥",
+    "abui moti 😒",
+    "hunna vanesi hunna 🙂‍↔️",
+    "yes ma click garnu hola 🙃",
+    "timi merai ho hera 🤪",
+    "ho vanesi ho🥰"
+];
+
+let textIndex = 0;
+
+noBtn.addEventListener("click",()=>{
+
+    scale += 0.2;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    noBtn.innerText = guiltyTexts[textIndex];
+    textIndex = (textIndex + 1) % guiltyTexts.length;
+});
+
+yesBtn.addEventListener("click",()=>{
+
+    page1.style.display = "none";
+    page2.style.display = "flex";
+
+    startHearts();
+
+    song.volume = 0.7;
+    // song.currentTime = 30; // optional
+    song.play().catch(()=>{});
+});
+
+/* Floating hearts */
+
+function startHearts(){
+    setInterval(()=>{
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.bottom = "-20px";
+        heart.style.fontSize = (16 + Math.random()*20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+
+    },300);
+}
+</script>
+
+</body>
+</html>
